@@ -1,2 +1,2 @@
-# aja_project
-aja_project
+# mindcircuit18d
+mindcircuit18d
