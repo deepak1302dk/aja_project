@@ -4,8 +4,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
-    <artifactId>ajadevops</artifactId>
-    <version>1.0.0</version>
+    <artifactId>DevopsC6</artifactId>
+    <version>1.0.1</version>
     <packaging>war</packaging>
 
 	<properties>
