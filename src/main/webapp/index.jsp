@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%
     String[][] zFighters = {
+        {"Deepak", "Fan of Dragon Ball Z."},
         {"Goku", "The legendary Saiyan hero raised on Earth."},
         {"Vegeta", "The proud Prince of all Saiyans."},
         {"Gohan", "Goku's eldest son with hidden inner power."},
