@@ -1,113 +1,112 @@
-
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%
+    String[][] zFighters = {
+        {"Goku", "The legendary Saiyan hero raised on Earth."},
+        {"Vegeta", "The proud Prince of all Saiyans."},
+        {"Gohan", "Goku's eldest son with hidden inner power."},
+        {"Piccolo", "The wise Namekian warrior and strategist."}
+    };
+    int powerLevel = 9001;
+%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DEVOPS Fire</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    background: radial-gradient(
-        circle at center,
-        #581000,
-        #1a0500 55%,
-        #000 100%
-    );
-}
-
-/* Animated fire background */
-.fire {
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(ellipse at 50% 100%,
-        #ff4500 0%, transparent 45%),
-        radial-gradient(ellipse at 20% 100%,
-        #ff8c00 0%, transparent 35%),
-        radial-gradient(ellipse at 80% 100%,
-        #ff2200 0%, transparent 40%);
-    animation: fireGlow 2s infinite alternate;
-}
-
-@keyframes fireGlow {
-    from {
-        filter: brightness(0.8);
-        transform: scale(1);
-    }
-    to {
-        filter: brightness(1.6);
-        transform: scale(1.08);
-    }
-}
-
-/* DEVOPS heading */
-h1 {
-    position: relative;
-    z-index: 2;
-    font-family: Arial, sans-serif;
-    font-size: clamp(55px, 12vw, 130px);
-    font-weight: 900;
-    letter-spacing: 12px;
-    text-transform: uppercase;
-
-    background: linear-gradient(
-        180deg,
-        #fff7b0,
-        #ffae00,
-        #ff4500,
-        #b30000
-    );
-
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-
-    filter: drop-shadow(0 0 15px #ff4500)
-            drop-shadow(0 0 35px #ff2200);
-
-    animation: flicker 1.5s infinite alternate;
-}
-
-@keyframes flicker {
-    0% {
-        filter: drop-shadow(0 0 10px #ff4500);
-    }
-    100% {
-        filter: drop-shadow(0 0 30px #ffae00)
-                drop-shadow(0 0 60px #ff2200);
-    }
-}
-
-.subtitle {
-    position: absolute;
-    top: 62%;
-    z-index: 2;
-    color: #ffcc99;
-    font-family: Arial, sans-serif;
-    letter-spacing: 6px;
-    font-size: 14px;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Ball Z Fan Page</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        header {
+            background: linear-gradient(90deg, #ff4e00 0%, #ec9f05 100%);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(255, 78, 0, 0.4);
+        }
+        h1 {
+            margin: 0;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px #000;
+        }
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            background-color: #262626;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #ff4e00;
+        }
+        .series-banner {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px solid #ec9f05;
+        }
+        .character-list {
+            list-style-type: none;
+            padding: 0;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .character-card {
+            background-color: #333;
+            margin: 10px;
+            padding: 15px;
+            border-radius: 8px;
+            width: 150px;
+            border-bottom: 4px solid #ec9f05;
+        }
+        .character-card strong {
+            color: #ff4e00;
+            display: block;
+            margin-bottom: 5px;
+        }
+        footer {
+            margin-top: 5px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
-
 <body>
 
-<div class="fire"></div>
+    <header>
+        <h1>Dragon Ball Z</h1>
+        <p>Welcome to the ultimate Saiyan arena!</p>
+    </header>
 
-<h1>WELOCME TO AJA DEVOPS</h1>
+    <div class="container">
+        <h2>About the Series</h2>
+        <img class="series-banner" src="https://images8.alphacoders.com/637/thumb-1920-637787.jpg" alt="Goku charging a Spirit Bomb on Namek">
 
+        <p>Dragon Ball Z follows the adventures of the protagonist Goku who, along with his companions, defends the Earth against an assortment of villains ranging from intergalactic space fighters and conquerors, unnaturally powerful androids and nearly indestructible creatures.</p>
 
+        <h2>The Z-Fighters</h2>
+        <ul class="character-list">
+            <% for (String[] fighter : zFighters) { %>
+                <li class="character-card">
+                    <strong><%= fighter[0] %></strong>
+                    <span><%= fighter[1] %></span>
+                </li>
+            <% } %>
+        </ul>
+    </div>
+
+    <footer>
+        <p>Power Level: <%= powerLevel %> (Over 9000!!)</p>
+        <p>Served from: <%= request.getServerName() %> at <%= new java.util.Date() %></p>
+    </footer>
 
 </body>
 </html>
